@@ -1,47 +1,47 @@
 # Runtime Profile Scopes
 
-Runtime profile scopes are the primary control for restricting animation speed changes to specific requested targets.
+Runtime profile scopes are the main safety mechanism that prevents global speed bleed.
 
-## Why Use It
+## Keys
 
-- Prevent global packet speed bleed
-- Prevent cross-weapon leakage when swapping items
-- Ensure only explicitly requested runtime profiles can drive speed changes
-
-## Config Keys
-
-Set in `ATTACK_PIPELINE/CONFIG/pipeline-config.json`:
-
+Configured in `ATTACK_PIPELINE/CONFIG/pipeline-config.json`:
 - `strictRuntimeProfileScopesEnabled`
 - `runtimeProfileScopedAnimationIds`
 - `runtimeProfileScopedRootAllowTokens`
 
-Example:
+## Behavior
+
+- scope matching is case-insensitive
+- exact profile key match is preferred
+- fallback matching uses contains/token similarity
+- if strict mode is enabled and no scope matches, override effects are blocked
+
+## Example
 
 ```json
 {
   "strictRuntimeProfileScopesEnabled": true,
   "runtimeProfileScopedAnimationIds": {
-    "darktide_blade_tempo_expanded": ["Sword", "Axe", "Pickaxe"]
+    "melee_tempo": ["Sword", "Axe", "Pickaxe", "Hatchet"]
   },
   "runtimeProfileScopedRootAllowTokens": {
-    "darktide_blade_tempo_expanded": [
+    "melee_tempo": [
       "Weapon_Sword_Primary",
       "Weapon_Axe_Primary",
-      "Weapon_Pickaxe_Primary"
+      "Weapon_Pickaxe_Primary",
+      "Weapon_Hatchet_Primary"
     ]
   }
 }
 ```
 
-## Matching Behavior
+## Recommended setup
 
-- Runtime profile id matching is case-insensitive.
-- Exact key match is preferred; token/contains fallback is supported.
-- If strict mode is enabled and no scope key matches, runtime packet/pipeline speed changes are blocked.
+- keep scope lists narrow and explicit
+- keep `clientPacketAnimationIds` and scope IDs aligned
+- include every intended weapon family
+- validate with trace logging, then disable trace
 
-## Best Practice
+## Legacy compatibility
 
-- Keep scope ids narrow for feature-specific profiles.
-- Include all intended families (`Sword`, `Axe`, `Pickaxe`, etc.).
-- Use trace logging during tuning, then disable it in production.
+Legacy profile IDs (for example Darktide-specific IDs) can coexist with generic IDs in the same scope maps.

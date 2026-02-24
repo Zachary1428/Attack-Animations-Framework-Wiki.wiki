@@ -1,25 +1,31 @@
 # Commands
 
-AAF command root: `/AAF`
+AAF command root:
+- `/AAF`
 
-## Framework
+## Framework commands
 
-- `/AAF reload`  
-  Reload framework config + animation profiles.
+- `/AAF reload`
+  - reload framework config and animation profiles
+- `/AAF profiles`
+  - list loaded animation tuning profiles
+- `/AAF config`
+  - print framework config summary
 
-- `/AAF profiles`  
-  List active animation tuning profiles.
+## Pipeline commands
 
-- `/AAF config`  
-  Print current framework config summary.
+- `/AAF pipeline`
+  - pipeline help
+- `/AAF pipeline reload`
+  - reload pipeline config/profiles and re-apply hard overrides
+- `/AAF pipeline profiles`
+  - list loaded pipeline profiles
+- `/AAF pipeline config`
+  - print pipeline config summary
 
-## Pipeline
+## Suggested operator workflow
 
-- `/AAF pipeline reload`  
-  Reload attack pipeline config + pipeline profiles.
-
-- `/AAF pipeline profiles`  
-  List active pipeline profiles.
-
-- `/AAF pipeline config`  
-  Print current attack pipeline config summary.
+1. Edit config/profile files.
+2. Run `/AAF reload`.
+3. Run `/AAF pipeline reload`.
+4. Validate with `/AAF config` and `/AAF pipeline config`.

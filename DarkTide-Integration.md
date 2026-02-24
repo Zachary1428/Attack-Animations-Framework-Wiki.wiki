@@ -1,41 +1,35 @@
 # DarkTide Integration
 
-DarkTide can push temporary AAF runtime overrides per player via `AttackPipelineRuntimeOverrides`.
+Darktide can integrate with AAF as an optional consumer.
+AAF itself is generic and does not require Darktide.
 
-## Required Pieces
+## Integration points
 
-1. AAF installed and loaded.
-2. DarkTide dependency wall allows attack speed + AAF integration.
-3. DarkTide `attack-speed-tuning.json` references an AAF profile id.
-4. AAF pipeline scope includes that runtime profile id.
+Darktide-side calls typically use:
+- `AttackAnimationsBridge` for tuning evaluation
+- `AttackPipelineBridge` for stage/runtime profile resolution
+- `AttackPipelineRuntimeOverrides.push(...)` for temporary tempo boosts
 
-## DarkTide Tuning File
+## Recommended mapping
 
-`DARKTIDINGS/ATTACK_SPEED/attack-speed-tuning.json`
+- Darktide enchant/aspect conditions decide when to push overrides
+- AAF runtime profile IDs should map to generic profile names where possible:
+  - `melee_tempo`
+  - `melee_tempo_ultra`
 
-Important fields:
+Legacy IDs like `darktide_blade_tempo` remain supported.
 
-- `frameworkProfileId`
-- `shiftMultiplier`
-- `maxShift`
+## Guarding behavior
 
-Example:
+AAF supports item-level guards via `AttackPipelineItemTagApi` and optional implicit metadata matching:
+- runtime profile tokens
+- enchant key tokens
+- metadata path tokens
 
-```json
-{
-  "frameworkProfileId": "darktide_blade_tempo_expanded",
-  "shiftMultiplier": 1.35,
-  "maxShift": 4.0
-}
-```
+These controls prevent overrides from leaking to unrelated held items.
 
-## Metadata Guard
+## Reload order during testing
 
-AAF client sync guard validates held item enchant metadata before applying DarkTide runtime packet speedup.
-
-Accepted metadata sources:
-
-- `darkrpg.enchantments`
-- `Enchantments`
-
-This prevents unintended packet speed application to non-target held items.
+1. Reload AAF (`/AAF reload`, `/AAF pipeline reload`).
+2. Reload Darktide definitions (`/DRPGAdmin reloaddefs`).
+3. Test held-item swaps and non-enchanted baseline behavior.
