@@ -60,6 +60,7 @@ Darktide integration remains available as an optional reference implementation, 
 
 ## Pages
 
+- [Easy Integration Tutorial](Easy-Integration-Tutorial.md)
 - [Configuration Reference](Configuration-Reference.md)
 - [API Guide](API-Guide.md)
 - [Runtime Profile Scopes](Runtime-Profile-Scopes.md)
