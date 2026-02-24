@@ -6,7 +6,6 @@
 - [Commands](Commands.md)
 - [DarkTide Integration](DarkTide-Integration.md)
 - [Troubleshooting](Troubleshooting.md)
-- [Publishing Wiki](Publishing-Wiki.md)
 
 Compatibility links
 - [Configuration (Legacy)](Configuration.md)
